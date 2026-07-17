@@ -63,7 +63,7 @@
 
 ```bash
 # 1. 設定を配置
-unzip nvim.zip -d ~/.config/
+git clone git@github.com:nabehan/nvim-config-blink-skkeleton.git ~/.config/nvim
 
 # 2. nvim を起動（lazy.nvim が自動インストール・プラグイン同期）
 nvim
@@ -130,18 +130,18 @@ blink.cmp は Rust 製フュージーマッチャーのプリビルドバイナ�
 
 ### 05-telescope.lua — ファジーファインダー
 
-| プラグイン                     | 概要                                     |
-| ------------------------------ | ---------------------------------------- |
-| nvim-telescope/telescope.nvim  | ファジーファインダー本体（tag/branch指定なし） |
-| telescope-fzf-native.nvim      | fzf ネイティブソーター                   |
-| telescope-ui-select.nvim       | `vim.ui.select` を Telescope で表示      |
-| telescope-file-browser.nvim    | ファイルブラウザ                         |
-| telescope-frecency.nvim        | 頻度＋最近のファイル検索                 |
-| telescope-undo.nvim            | undo ツリーを Telescope で表示           |
-| telescope-live-grep-args.nvim  | ripgrep 引数付き grep                    |
-| telescope-all-recent.nvim      | 全 Telescope ピッカーに recency 重み付け |
-| gbprod/yanky.nvim               | yank 履歴管理                            |
-| kkharji/sqlite.lua               | frecency 用 SQLite                       |
+| プラグイン                    | 概要                                           |
+| ----------------------------- | ---------------------------------------------- |
+| nvim-telescope/telescope.nvim | ファジーファインダー本体（tag/branch指定なし） |
+| telescope-fzf-native.nvim     | fzf ネイティブソーター                         |
+| telescope-ui-select.nvim      | `vim.ui.select` を Telescope で表示            |
+| telescope-file-browser.nvim   | ファイルブラウザ                               |
+| telescope-frecency.nvim       | 頻度＋最近のファイル検索                       |
+| telescope-undo.nvim           | undo ツリーを Telescope で表示                 |
+| telescope-live-grep-args.nvim | ripgrep 引数付き grep                          |
+| telescope-all-recent.nvim     | 全 Telescope ピッカーに recency 重み付け       |
+| gbprod/yanky.nvim             | yank 履歴管理                                  |
+| kkharji/sqlite.lua            | frecency 用 SQLite                             |
 
 > **注意:** telescope.nvim は `tag`/`branch` 指定なしで使用する（`tag = "0.1.8"` は Neovim 0.12 で廃止 API によりエラーになる）。
 
@@ -150,7 +150,7 @@ blink.cmp は Rust 製フュージーマッチャーのプリビルドバイナ�
 **LSP 管理:**
 
 | プラグイン                        | 概要                                                |
-| ---------------------------------- | --------------------------------------------------- |
+| --------------------------------- | --------------------------------------------------- |
 | neovim/nvim-lspconfig             | LSP クライアント設定                                |
 | mason-org/mason.nvim              | LSP サーバー自動インストール（UI border: single）   |
 | williamboman/mason-lspconfig.nvim | mason と lspconfig の橋渡し・自動ハンドラ           |
@@ -187,19 +187,19 @@ prog_sources    = common + rg + spell                ← プログラミング /
 
 cmdline（`:` `/` `?`）補完は別途 `cmdline.sources` で定義しており、`:` では `cmdline` / `path` / `buffer` / `regex`、`/` `?` では `buffer` / `regex` を使用する。
 
-| ソース                   | 表示ラベル | 概要                              |
-| ------------------------ | --------- | --------------------------------- |
-| lsp（blink 組み込み）    | `[LSP]`   | LSP 補完                          |
-| snippets（ネイティブ: luasnip_source.lua）| `[SNIP]`  | スニペットのトリガー文字列（展開自体は `<Tab>` が担当） |
-| buffer（blink 組み込み） | `[BUF]`   | バッファ内単語（3文字以上）       |
-| path（blink 組み込み）   | `[PATH]`  | ファイルパス                      |
-| rg（compat: cmp-rg）     | `[rGREP]` | ripgrep（プログラミング言語のみ） |
-| spell（compat: cmp-spell）| `[SPELL]` | スペル補完（英字4文字以上で発火） |
-| calc（compat: cmp-calc） | `[CALC]`  | 計算機                            |
-| emoji（compat: cmp-emoji）| `[EMOJI]` | 絵文字                            |
-| latex_symbols（compat）  | `[LATEX]` | LaTeX 記号                        |
-| skkeleton（ネイティブ: skkeleton_source.lua）| `[SKK]`   | SKK 変換候補（score_offset:100 で最優先表示） |
-| regex（カスタム・blinkネイティブ、cmdline専用） | `[REGEX]` | Vim 正規表現キーワード            |
+| ソース                                          | 表示ラベル | 概要                                                    |
+| ----------------------------------------------- | ---------- | ------------------------------------------------------- |
+| lsp（blink 組み込み）                           | `[LSP]`    | LSP 補完                                                |
+| snippets（ネイティブ: luasnip_source.lua）      | `[SNIP]`   | スニペットのトリガー文字列（展開自体は `<Tab>` が担当） |
+| buffer（blink 組み込み）                        | `[BUF]`    | バッファ内単語（3文字以上）                             |
+| path（blink 組み込み）                          | `[PATH]`   | ファイルパス                                            |
+| rg（compat: cmp-rg）                            | `[rGREP]`  | ripgrep（プログラミング言語のみ）                       |
+| spell（compat: cmp-spell）                      | `[SPELL]`  | スペル補完（英字4文字以上で発火）                       |
+| calc（compat: cmp-calc）                        | `[CALC]`   | 計算機                                                  |
+| emoji（compat: cmp-emoji）                      | `[EMOJI]`  | 絵文字                                                  |
+| latex_symbols（compat）                         | `[LATEX]`  | LaTeX 記号                                              |
+| skkeleton（ネイティブ: skkeleton_source.lua）   | `[SKK]`    | SKK 変換候補（score_offset:100 で最優先表示）           |
+| regex（カスタム・blinkネイティブ、cmdline専用） | `[REGEX]`  | Vim 正規表現キーワード                                  |
 
 **SKK（skkeleton）との連携:**
 
@@ -227,12 +227,12 @@ E5108: Lua: .../luasnip/init.lua:625: E565: Not allowed to change text or change
 
 なお `<Tab>`/`<S-Tab>`/`<C-l>`/`<C-h>` の実際の `nvim_buf_set_text` 呼び出し（`expand_or_jump`/`jump`/`change_choice`）は `vim.schedule` で1ティック遅延させている。blink.cmp のキーマップ実行コンテキストの中で直接呼ぶと同じ `E565` が発生するため。
 
-| トリガー   | 出力例                          |
-| ---------- | -------------------------------- |
-| `today_jp` | `2026-07-13 Monday`               |
-| `today`    | `2026-07-13 Mon`                  |
-| `now_jp`   | `2026-07-13 Monday 14:30:00`      |
-| `now`      | `2026-07-13 Mon 14:30:00`         |
+| トリガー   | 出力例                                                                       |
+| ---------- | ---------------------------------------------------------------------------- |
+| `today_jp` | `2026-07-13 Monday`                                                          |
+| `today`    | `2026-07-13 Mon`                                                             |
+| `now_jp`   | `2026-07-13 Monday 14:30:00`                                                 |
+| `now`      | `2026-07-13 Mon 14:30:00`                                                    |
 | `dw`       | 任意日付を入力 → 曜日を付加（日本語/英略/英語を `<C-l>`/`<C-h>` で切り替え） |
 
 `dw` スニペットの操作手順: `dw` → `<Tab>` で展開 → `YYYY-MM-DD` 形式で日付を入力 → `<Tab>` で曜日ノードへジャンプ → `<C-l>`/`<C-h>` で `土曜日` → `Sat` → `Saturday` を切り替え → `<Tab>` で確定。
@@ -246,22 +246,22 @@ E5108: Lua: .../luasnip/init.lua:625: E565: Not allowed to change text or change
 
 ### 07-markdown.lua — Markdown・Typst・LaTeX
 
-| プラグイン                        | 概要                                                  |
-| ---------------------------------- | ----------------------------------------------------- |
-| iamcco/markdown-preview.nvim      | ブラウザプレビュー（ft: markdown）                    |
-| godlygeek/tabular                 | テキスト整列                                          |
-| preservim/vim-markdown            | Markdown 機能拡張                                     |
-| mzlogin/vim-markdown-toc          | 目次自動生成                                          |
-| Kicamon/markdown-table-mode.nvim  | テーブル自動整形                                      |
-| bullets-vim/bullets.vim           | 箇条書き・チェックリスト管理                          |
-| kaarmu/typst.vim                  | Typst サポート（`TypstAutoWatch` augroup で自動起動） |
-| lervag/vimtex                     | LaTeX サポート（PDF ビュワー: zathura）               |
-| jakewvincent/texmagic.nvim        | LaTeX ビルドエンジン管理                              |
+| プラグイン                       | 概要                                                  |
+| -------------------------------- | ----------------------------------------------------- |
+| iamcco/markdown-preview.nvim     | ブラウザプレビュー（ft: markdown）                    |
+| godlygeek/tabular                | テキスト整列                                          |
+| preservim/vim-markdown           | Markdown 機能拡張                                     |
+| mzlogin/vim-markdown-toc         | 目次自動生成                                          |
+| Kicamon/markdown-table-mode.nvim | テーブル自動整形                                      |
+| bullets-vim/bullets.vim          | 箇条書き・チェックリスト管理                          |
+| kaarmu/typst.vim                 | Typst サポート（`TypstAutoWatch` augroup で自動起動） |
+| lervag/vimtex                    | LaTeX サポート（PDF ビュワー: zathura）               |
+| jakewvincent/texmagic.nvim       | LaTeX ビルドエンジン管理                              |
 
 ### 08-migemo.lua — Migemo 検索
 
 | プラグイン                      | 概要                              |
-| -------------------------------- | ---------------------------------- |
+| ------------------------------- | --------------------------------- |
 | lambdalisue/kensaku.vim         | Migemo ベースの日本語あいまい検索 |
 | lambdalisue/kensaku-search.vim  | `/` 検索に Migemo を統合          |
 | lambdalisue/vim-kensaku-command | `:Kensaku` コマンド               |
@@ -272,10 +272,10 @@ E5108: Lua: .../luasnip/init.lua:625: E565: Not allowed to change text or change
 ### 09-notify-skk.lua — 通知・日本語入力
 
 | プラグイン                         | 概要                           |
-| ------------------------------------ | -------------------------------- |
+| ---------------------------------- | ------------------------------ |
 | folke/noice.nvim                   | コマンドライン・通知 UI の強化 |
-| rcarriga/nvim-notify                | 通知ポップアップ               |
-| MunifTanjim/nui.nvim                | UI コンポーネントライブラリ    |
+| rcarriga/nvim-notify               | 通知ポップアップ               |
+| MunifTanjim/nui.nvim               | UI コンポーネントライブラリ    |
 | vim-skk/skkeleton                  | SKK 日本語入力                 |
 | delphinus/skkeleton_indicator.nvim | SKK モードインジケーター       |
 
@@ -285,10 +285,10 @@ E5108: Lua: .../luasnip/init.lua:625: E565: Not allowed to change text or change
 
 ### 10-lisp.lua — Common Lisp 開発環境
 
-| プラグイン             | 概要                                                    |
-| ----------------------- | -------------------------------------------------------- |
-| Olical/conjure          | REPL 駆動開発（SBCL と通信し、式をリアルタイム評価）    |
-| gpanders/nvim-parinfer  | 括弧の自動バランス補正                                  |
+| プラグイン             | 概要                                                 |
+| ---------------------- | ---------------------------------------------------- |
+| Olical/conjure         | REPL 駆動開発（SBCL と通信し、式をリアルタイム評価） |
+| gpanders/nvim-parinfer | 括弧の自動バランス補正                               |
 
 ---
 
@@ -297,77 +297,77 @@ E5108: Lua: .../luasnip/init.lua:625: E565: Not allowed to change text or change
 ### グローバル（keymap.lua）
 
 | キー                      | モード | 動作                                   |
-| -------------------------- | ------ | --------------------------------------- |
+| ------------------------- | ------ | -------------------------------------- |
 | `<Space>`                 | n/v    | `<leader>` キー                        |
-| `<Esc><Esc>`               | n      | 検索ハイライト消去                     |
-| `<leader>c`                | n      | cursorline/cursorcolumn トグル         |
-| `<leader>w`                | n      | 折り返しトグル                         |
-| `j` / `k`                  | n      | 折り返し行単位移動（`gj`/`gk`）        |
-| `w`/`b`/`e`/`ge`            | n      | vim-smartword 単語移動                 |
-| `p`/`P`/`gp`/`gP`           | n/x    | yanky.nvim 貼り付け                    |
-| `<C-p>`/`<C-n>`             | n      | yanky 履歴前後                         |
-| `<CR>`                     | c      | Migemo 検索（kensaku-search）          |
-| `<leader>tf`/`tv`/`th`      | n      | ToggleTerm フロート/縦分割/横分割      |
-| `<leader>z`                 | n      | ウィンドウ全画面化                     |
-| `S`                         | n      | FuzzyMotion                            |
-| `jk`                        | i      | ノーマルモードに戻る（`<Esc>` の代替） |
-| `<C-j>`                     | i/c/t  | SKK トグル                             |
-| `<leader>r`                 | n      | Ranger ファイル選択（toggleterm 経由） |
-| `<leader>at`/`as`           | n      | TAB/スペース区切りで列揃え             |
-| `<leader>cl`                | n      | 空行整理                               |
-| `n`/`N`/`*`/`#`/`g*`/`g#`    | n      | 検索（hlslens でスクロールバーに反映） |
+| `<Esc><Esc>`              | n      | 検索ハイライト消去                     |
+| `<leader>c`               | n      | cursorline/cursorcolumn トグル         |
+| `<leader>w`               | n      | 折り返しトグル                         |
+| `j` / `k`                 | n      | 折り返し行単位移動（`gj`/`gk`）        |
+| `w`/`b`/`e`/`ge`          | n      | vim-smartword 単語移動                 |
+| `p`/`P`/`gp`/`gP`         | n/x    | yanky.nvim 貼り付け                    |
+| `<C-p>`/`<C-n>`           | n      | yanky 履歴前後                         |
+| `<CR>`                    | c      | Migemo 検索（kensaku-search）          |
+| `<leader>tf`/`tv`/`th`    | n      | ToggleTerm フロート/縦分割/横分割      |
+| `<leader>z`               | n      | ウィンドウ全画面化                     |
+| `S`                       | n      | FuzzyMotion                            |
+| `jk`                      | i      | ノーマルモードに戻る（`<Esc>` の代替） |
+| `<C-j>`                   | i/c/t  | SKK トグル                             |
+| `<leader>r`               | n      | Ranger ファイル選択（toggleterm 経由） |
+| `<leader>at`/`as`         | n      | TAB/スペース区切りで列揃え             |
+| `<leader>cl`              | n      | 空行整理                               |
+| `n`/`N`/`*`/`#`/`g*`/`g#` | n      | 検索（hlslens でスクロールバーに反映） |
 
 ### Telescope（telescope/keymap.lua）
 
-| キー         | モード | 動作                                         |
-| ------------- | ------ | --------------------------------------------- |
-| `<leader>ff`  | n      | ファイル検索（高速）                         |
-| `<leader>fF`  | n      | ファイル検索（全スキャン・隠しファイル含む） |
-| `<leader>fg`  | n      | Live grep（プロジェクト）                    |
-| `<leader>fG`  | n      | Live grep（全スキャン）                      |
-| `<leader>fa`  | n      | Live grep with args                          |
-| `<leader>fb`  | n/v    | バッファ内 grep                              |
-| `<leader>fs`/`fS` | n  | カーソル下の単語で grep                      |
-| `<leader>fr`  | n      | 最近開いたファイル                           |
-| `<leader>fc`  | n      | 現在バッファ内 fuzzy 検索                    |
-| `<leader>fw`  | n      | バッファ一覧                                 |
-| `<leader>fh`  | n      | ヘルプタグ                                   |
-| `<leader>fe`  | n      | シンボル（絵文字等）                         |
-| `<leader>fn`  | n      | ファイルブラウザ                             |
-| `<leader>fp`  | n      | yank 履歴                                    |
-| `<leader>fu`  | n      | undo ツリー                                  |
-| `<leader>ft`  | n      | タブ選択                                     |
-| `<leader>f.`  | n      | 前回の Telescope を再開                      |
+| キー              | モード | 動作                                         |
+| ----------------- | ------ | -------------------------------------------- |
+| `<leader>ff`      | n      | ファイル検索（高速）                         |
+| `<leader>fF`      | n      | ファイル検索（全スキャン・隠しファイル含む） |
+| `<leader>fg`      | n      | Live grep（プロジェクト）                    |
+| `<leader>fG`      | n      | Live grep（全スキャン）                      |
+| `<leader>fa`      | n      | Live grep with args                          |
+| `<leader>fb`      | n/v    | バッファ内 grep                              |
+| `<leader>fs`/`fS` | n      | カーソル下の単語で grep                      |
+| `<leader>fr`      | n      | 最近開いたファイル                           |
+| `<leader>fc`      | n      | 現在バッファ内 fuzzy 検索                    |
+| `<leader>fw`      | n      | バッファ一覧                                 |
+| `<leader>fh`      | n      | ヘルプタグ                                   |
+| `<leader>fe`      | n      | シンボル（絵文字等）                         |
+| `<leader>fn`      | n      | ファイルブラウザ                             |
+| `<leader>fp`      | n      | yank 履歴                                    |
+| `<leader>fu`      | n      | undo ツリー                                  |
+| `<leader>ft`      | n      | タブ選択                                     |
+| `<leader>f.`      | n      | 前回の Telescope を再開                      |
 
 ### LSP（autocommand.lua — LspAttach 時に設定）
 
-| キー                   | 動作                                  |
-| ----------------------- | -------------------------------------- |
-| `gd`/`gr`/`gi`/`gD`      | 定義/参照/実装/宣言へジャンプ         |
-| `K`                     | ホバードキュメント                    |
-| `<C-k>`                 | シグネチャヘルプ                      |
-| `g[`/`g]`                | 前/次の診断                           |
-| `g/`                    | 診断一覧（Telescope）                 |
+| キー                         | 動作                                                                     |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| `gd`/`gr`/`gi`/`gD`          | 定義/参照/実装/宣言へジャンプ                                            |
+| `K`                          | ホバードキュメント                                                       |
+| `<C-k>`                      | シグネチャヘルプ                                                         |
+| `g[`/`g]`                    | 前/次の診断                                                              |
+| `g/`                         | 診断一覧（Telescope）                                                    |
 | `\D`/`\gs`/`\gS`/`\gi`/`\go` | 型定義/ドキュメントシンボル/ワークスペースシンボル/呼び出し元/呼び出し先 |
-| `\rn`                   | リネーム                              |
-| `\ca`                   | コードアクション                      |
-| `\F`                    | フォーマット                          |
-| `\q`                    | 診断をロケーションリストへ            |
-| `\wa`/`\wr`/`\wl`        | ワークスペースフォルダ 追加/削除/一覧 |
+| `\rn`                        | リネーム                                                                 |
+| `\ca`                        | コードアクション                                                         |
+| `\F`                         | フォーマット                                                             |
+| `\q`                         | 診断をロケーションリストへ                                               |
+| `\wa`/`\wr`/`\wl`            | ワークスペースフォルダ 追加/削除/一覧                                    |
 
 ### blink.cmp（`lua/my/cmp/blink.lua` / `lua/my/cmp/keymap.lua`）
 
-| キー              | 動作                                                        |
-| ------------------ | ------------------------------------------------------------- |
-| `<C-n>` / `<C-p>` | 次/前候補を選択                                              |
-| `<CR>`             | 補完確定（`accept`、未選択時は通常の改行にフォールバック）  |
-| `<Tab>`            | LuaSnip 展開・ジャンプ（対象がなければ通常の Tab）           |
-| `<S-Tab>`          | LuaSnip 逆ジャンプ                                           |
+| キー              | 動作                                                             |
+| ----------------- | ---------------------------------------------------------------- |
+| `<C-n>` / `<C-p>` | 次/前候補を選択                                                  |
+| `<CR>`            | 補完確定（`accept`、未選択時は通常の改行にフォールバック）       |
+| `<Tab>`           | LuaSnip 展開・ジャンプ（対象がなければ通常の Tab）               |
+| `<S-Tab>`         | LuaSnip 逆ジャンプ                                               |
 | `<C-l>` / `<C-h>` | choice_node 次/前の選択肢に切り替え（スニペット内のみ。`dw` 等） |
-| `<C-Space>`        | 補完を明示的に呼び出す                                       |
-| `<C-e>`            | 補完を閉じる                                                 |
-| `<C-f>` / `<C-b>` | ドキュメントをスクロール                                     |
-| `<C-q>`            | blink.cmp 自体の有効/無効をトグル（n/i）                     |
+| `<C-Space>`       | 補完を明示的に呼び出す                                           |
+| `<C-e>`           | 補完を閉じる                                                     |
+| `<C-f>` / `<C-b>` | ドキュメントをスクロール                                         |
+| `<C-q>`           | blink.cmp 自体の有効/無効をトグル（n/i）                         |
 
 コマンドラインモード（`:` `/` `?`）でも blink.cmp の補完が有効。`cmdline` プリセットには頼らず、必要なキーはすべて明示的に定義している（下記トラブルシューティング参照）。`<CR>` は挿入と実行を同時に行う `accept_and_enter` にバインドしてあるので、`:Lazy` のように候補を選んで一度 `<CR>` を押すだけで実行される。
 
@@ -409,42 +409,42 @@ E5108: Lua: .../luasnip/init.lua:625: E565: Not allowed to change text or change
 
 2.5. **skkeleton 有効時は、どのソースの候補を選んでも `<CR>` で確定できない（skkeleton / buffer / rg などソースを問わず再現）**
 
-   **本当の原因（vim-skk/skkeleton 本体のソースコードで確認済み）:** `autoload/skkeleton.vim` の `s:complete_info()` は、現在どの補完エンジンが表示されているかを次の順で判定している。
+**本当の原因（vim-skk/skkeleton 本体のソースコードで確認済み）:** `autoload/skkeleton.vim` の `s:complete_info()` は、現在どの補完エンジンが表示されているかを次の順で判定している。
 
-   ```vim
-   function! s:complete_info() abort
-     if exists('*pum#visible') && pum#visible()
-       return ['pum.vim', ...]
-     elseif has('nvim') && luaeval('... package.loaded["cmp"] ...')
-       return ['cmp', ...]
-     else
-       return ['native', complete_info(['pum_visible', 'selected'])]
-     endif
-   endfunction
-   ```
+```vim
+function! s:complete_info() abort
+  if exists('*pum#visible') && pum#visible()
+    return ['pum.vim', ...]
+  elseif has('nvim') && luaeval('... package.loaded["cmp"] ...')
+    return ['cmp', ...]
+  else
+    return ['native', complete_info(['pum_visible', 'selected'])]
+  endif
+endfunction
+```
 
-   skkeleton は **`pum.vim` / nvim-cmp（`package.loaded["cmp"]`）/ Vim ネイティブ補完の3種類しか認識しない**。blink.cmp は独自のフローティングウィンドウで描画するため Vim ネイティブの `pumvisible()` には反応せず、かつ nvim-cmp 自体をアンインストールしているため `package.loaded["cmp"]` も存在しない。結果として必ず `"native"` 判定に落ち、そこで見ている `complete_info(['pum_visible'])`（Vim組み込みの補完ポップアップの状態）は blink.cmp のメニューが出ていても常に false になる。
+skkeleton は **`pum.vim` / nvim-cmp（`package.loaded["cmp"]`）/ Vim ネイティブ補完の3種類しか認識しない**。blink.cmp は独自のフローティングウィンドウで描画するため Vim ネイティブの `pumvisible()` には反応せず、かつ nvim-cmp 自体をアンインストールしているため `package.loaded["cmp"]` も存在しない。結果として必ず `"native"` 判定に落ち、そこで見ている `complete_info(['pum_visible'])`（Vim組み込みの補完ポップアップの状態）は blink.cmp のメニューが出ていても常に false になる。
 
-   `denops/skkeleton/main.ts` の `handle()` は `completeInfo.pum_visible` が true のときだけ `eggLikeNewline` による `<CR>` 確定処理（`handleCompleteKey`）を呼ぶため、この判定が常に false になる blink.cmp 環境では **その分岐が一度も実行されない**。`<CR>` は skkeleton 自身の通常のキー処理に飲み込まれてしまい、blink.cmp の `<CR>` キーマップまで届かない。これは skkeleton 側の話なので、**どのソースの候補を選んでいても関係なく**（skkeleton 由来でも buffer・rg 由来でも）同じように失敗する。
+`denops/skkeleton/main.ts` の `handle()` は `completeInfo.pum_visible` が true のときだけ `eggLikeNewline` による `<CR>` 確定処理（`handleCompleteKey`）を呼ぶため、この判定が常に false になる blink.cmp 環境では **その分岐が一度も実行されない**。`<CR>` は skkeleton 自身の通常のキー処理に飲み込まれてしまい、blink.cmp の `<CR>` キーマップまで届かない。これは skkeleton 側の話なので、**どのソースの候補を選んでいても関係なく**（skkeleton 由来でも buffer・rg 由来でも）同じように失敗する。
 
-   **対処:** `lua/my/cmp/skkeleton_cmp_shim.lua` で、`package.loaded["cmp"]`（= `blink.compat` の `impersonate_nvim_cmp` が用意する偽 cmp モジュール）に `visible()` / `get_active_entry()` / `confirm()` の3メソッドだけを追加で生やし、skkeleton に「nvim-cmp が動いている」と誤認させる。
+**対処:** `lua/my/cmp/skkeleton_cmp_shim.lua` で、`package.loaded["cmp"]`（= `blink.compat` の `impersonate_nvim_cmp` が用意する偽 cmp モジュール）に `visible()` / `get_active_entry()` / `confirm()` の3メソッドだけを追加で生やし、skkeleton に「nvim-cmp が動いている」と誤認させる。
 
-   ```lua
-   cmp_shim.visible = function()
-     local ok, blink = pcall(require, "blink.cmp")
-     return ok and blink.is_menu_visible() == true
-   end
-   cmp_shim.get_active_entry = function()
-     local ok, list = pcall(require, "blink.cmp.completion.list")
-     return ok and list.get_selected_item() or nil
-   end
-   cmp_shim.confirm = function(_)
-     local ok, blink = pcall(require, "blink.cmp")
-     if ok and not blink.accept() then blink.accept({ force = true }) end
-   end
-   ```
+```lua
+cmp_shim.visible = function()
+  local ok, blink = pcall(require, "blink.cmp")
+  return ok and blink.is_menu_visible() == true
+end
+cmp_shim.get_active_entry = function()
+  local ok, list = pcall(require, "blink.cmp.completion.list")
+  return ok and list.get_selected_item() or nil
+end
+cmp_shim.confirm = function(_)
+  local ok, blink = pcall(require, "blink.cmp")
+  if ok and not blink.accept() then blink.accept({ force = true }) end
+end
+```
 
-   `package.loaded["cmp"]` を丸ごと置き換えるのではなく既存テーブルにフィールドを追加するだけなので、calc/emoji/spell/latex_symbols/rg のための `blink.compat` 本来の偽 cmp モジュールとも衝突しない。この理由で `blink.compat` は **`lazy = true` を外して即時ロードにしてある**（`require("cmp")` が起動直後から確実に使えるようにするため）。
+`package.loaded["cmp"]` を丸ごと置き換えるのではなく既存テーブルにフィールドを追加するだけなので、calc/emoji/spell/latex_symbols/rg のための `blink.compat` 本来の偽 cmp モジュールとも衝突しない。この理由で `blink.compat` は **`lazy = true` を外して即時ロードにしてある**（`require("cmp")` が起動直後から確実に使えるようにするため）。
 
 3. **calc / emoji / latex_symbols / spell / rg などの候補が一切出ない**
    `sources.providers.<id>.name` を表示用のラベル（`"[CALC]"` など）に書き換えていないか確認する。`blink.compat` はこの `name` を nvim-cmp 側の登録名として実体解決に使うため、変更すると候補ゼロになる。表示上のラベルは `completion.menu.draw.components.source_name.text` 側で付与する。（`skkeleton` はネイティブソースなのでこの制約は無関係。）
@@ -471,3 +471,5 @@ E5108: Lua: .../luasnip/init.lua:625: E565: Not allowed to change text or change
 
 8. **原因不明の挙動変化があった場合**
    `06-lsp.lua` の `saghen/blink.cmp` が `version = "1.*"` に固定されているか確認する。バージョン指定を `"*"` にすると、開発中の v2（設定スキーマに破壊的変更あり）を意図せず取得する可能性がある。
+
+end

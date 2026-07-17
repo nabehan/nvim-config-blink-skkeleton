@@ -68,7 +68,17 @@ end
 local common_providers = { "skkeleton", "snippets", "lsp", "path", "calc", "emoji", "latex_symbols", "buffer" }
 
 local prog_filetypes = {
-  "lua", "python", "c", "cpp", "rust", "go", "sh", "zsh", "bash", "javascript", "typescript",
+  "lua",
+  "python",
+  "c",
+  "cpp",
+  "rust",
+  "go",
+  "sh",
+  "zsh",
+  "bash",
+  "javascript",
+  "typescript",
 }
 local writing_filetypes = { "markdown", "text", "typst" }
 
@@ -286,6 +296,7 @@ blink.setup({
       snippets = {
         name = SOURCE_LABELS.snippets,
         module = "my.cmp.luasnip_source",
+        score_offset = 10,
       },
 
       -- ---------------------------------------------------------

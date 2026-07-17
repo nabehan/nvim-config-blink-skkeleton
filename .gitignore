@@ -1,0 +1,4 @@
+# SKK個人辞書・キャッシュ（万一混入しても除外）
+*.jisyo
+*.jisyo.utf8
+skkeleton_rank.json
