@@ -65,15 +65,31 @@ return {
     ft = "typst",
     config = function()
       vim.g.typst_pdf_viewer = "zathura"
-      -- 2026-06-20 Sat 21:59:07
 
+      -- local typst_group = vim.api.nvim_create_augroup("TypstAutoWatch", { clear = true })
+      --
+      -- vim.api.nvim_create_autocmd("FileType", {
+      --   group = typst_group,
+      --   pattern = "typst",
+      --   callback = function()
+      --    vim.cmd("silent! TypstWatch")
+      --   end,
+      -- })
+    end,
+  },
+
+  {
+    "chomosuke/typst-preview.nvim",
+    version = "1.*",
+    ft = "typst",
+    config = function()
       local typst_group = vim.api.nvim_create_augroup("TypstAutoWatch", { clear = true })
 
       vim.api.nvim_create_autocmd("FileType", {
         group = typst_group,
         pattern = "typst",
         callback = function()
-        --  vim.cmd("silent! TypstWatch")
+          vim.cmd("silent! TypstPreview")
         end,
       })
     end,
