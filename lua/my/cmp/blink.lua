@@ -20,7 +20,7 @@ require("my.cmp.LuaSnipCustom")
 -- 有効/無効トグル用フラグ（lua/my/cmp/keymap.lua の <C-q> から操作）
 -- ===================================================================
 vim.g.my_blink_enabled = true
-
+vim.g.my_skk_cmp_suppressed = false -- ★追加: ▼(変換候補選択)中はtrueにしてblink.cmpを止める
 -- ===================================================================
 -- skkeleton が有効かどうかを判定するヘルパー
 -- ===================================================================
@@ -109,7 +109,8 @@ blink.setup({
   -- 有効/無効（<C-q> でトグル）
   -- -------------------------------------------------------------
   enabled = function()
-    return vim.g.my_blink_enabled and vim.bo.buftype ~= "prompt"
+    -- return vim.g.my_blink_enabled and vim.bo.buftype ~= "prompt"
+    return vim.g.my_blink_enabled and vim.bo.buftype ~= "prompt" and not vim.g.my_skk_cmp_suppressed
   end,
 
   -- -------------------------------------------------------------
@@ -414,10 +415,37 @@ blink.setup({
 -- skkeleton の ▽/▼ 表示に合わせて、blink.cmp の補完メニューを
 -- 手動で show()/hide() する
 -- ===================================================================
+-- vim.api.nvim_create_autocmd("User", {
+--   pattern = { "skkeleton-handled", "skkeleton-mode-changed" },
+--   callback = function()
+--     if not is_skkeleton_active() then
+--       return
+--     end
+--
+--     local line = vim.api.nvim_get_current_line()
+--     local col = vim.api.nvim_win_get_cursor(0)[2]
+--     local before_cursor = string.sub(line, 1, col)
+--
+--     if string.find(before_cursor, "▽") then
+--       vim.schedule(function()
+--         blink.show()
+--       end)
+--     else
+--       blink.hide()
+--     end
+--   end,
+-- })
+
+-- 【重要】確定後に skkeleton#cancel() を呼ぶ処理は行わない。
+-- skkeleton_source.lua 側の execute() が確定処理そのものを担っており、
+-- ここで cancel() を呼ぶと直前に挿入された文字列ごと巻き戻ってしまい、
+-- 「<CR> で確定しても本文に反映されない」という不具合の原因になる。
+
 vim.api.nvim_create_autocmd("User", {
   pattern = { "skkeleton-handled", "skkeleton-mode-changed" },
   callback = function()
     if not is_skkeleton_active() then
+      vim.g.my_skk_cmp_suppressed = false
       return
     end
 
@@ -425,20 +453,26 @@ vim.api.nvim_create_autocmd("User", {
     local col = vim.api.nvim_win_get_cursor(0)[2]
     local before_cursor = string.sub(line, 1, col)
 
-    if string.find(before_cursor, "▽") then
+    if string.find(before_cursor, "▼") then
+      -- 変換候補選択(▼)中: blink.cmp を完全に止める。
+      -- enabled() 側で弾かれるので、blink.cmp 自身の自動表示も抑制される。
+      vim.g.my_skk_cmp_suppressed = true
+      blink.hide()
+    elseif string.find(before_cursor, "▽") then
+      -- 見出し語入力(▽)中: 従来どおり
+      vim.g.my_skk_cmp_suppressed = false
       vim.schedule(function()
         blink.show()
       end)
     else
+      -- direct モード。直前まで▼だった場合はここが確定/キャンセル直後のイベント。
+      -- この場で再表示はせず抑制だけ解除する。実際の再開は次に打鍵した
+      -- タイミングで blink.cmp 自身の自動表示ロジックに任せる。
+      vim.g.my_skk_cmp_suppressed = false
       blink.hide()
     end
   end,
 })
-
--- 【重要】確定後に skkeleton#cancel() を呼ぶ処理は行わない。
--- skkeleton_source.lua 側の execute() が確定処理そのものを担っており、
--- ここで cancel() を呼ぶと直前に挿入された文字列ごと巻き戻ってしまい、
--- 「<CR> で確定しても本文に反映されない」という不具合の原因になる。
 
 -- ===================================================================
 -- skkeleton に blink.cmp を「nvim-cmp」として認識させるシム。

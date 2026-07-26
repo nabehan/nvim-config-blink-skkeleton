@@ -14,6 +14,7 @@ local function skkeleton_config()
       { "/usr/local/share/skk/SKK-JISYO.edict2", "utf-8" },
       { "/usr/local/share/skk/SKK-JISYO.emoji", "utf-8" },
       { "/usr/local/share/skk/SKK-JISYO.emoji-ja", "utf-8" },
+      { "/usr/local/share/skk/SKK-JISYO.jawiki", "utf-8" },
     },
 
     userDictionary = vim.fn.expand("~/.local/share/skk/SKK-JISYO.user"),
@@ -22,7 +23,7 @@ local function skkeleton_config()
 
     eggLikeNewline = true,
     registerConvertResult = true,
-    showCandidatesCount = 5,
+    showCandidatesCount = 3,
 
     markerHenkan = "▽",
     markerHenkanSelect = "▼",
