@@ -5,33 +5,26 @@ local vim = vim
 
 local function skkeleton_config()
   vim.fn["skkeleton#config"]({
+    sources = { "skk_server", "skk_dictionary" },
+
+    skkServerHost = "127.0.0.1",
+    skkServerPort = 1178,
+
     globalDictionaries = {
-      -- "/usr/share/skk/SKK-JISYO.L",
-      -- "/usr/share/skk/SKK-JISYO.mazegaki",
-      -- "/usr/share/skk/SKK-JISYO.propernoun",
-      -- "/usr/share/skk/SKK-JISYO.jinmei",
-      -- "/usr/share/skk/SKK-JISYO.station",
-      -- "/usr/share/skk/SKK-JISYO.geo",
-      -- "/usr/share/skk/SKK-JISYO.pubdic+",
-      -- "/usr/share/skk/SKK-JISYO.fullname",
-      -- "/usr/local/share/skk/SKK-JISYO.LLL.utf8",
+      { "/usr/local/share/skk/SKK-JISYO.edict2", "utf-8" },
+      { "/usr/local/share/skk/SKK-JISYO.emoji", "utf-8" },
+      { "/usr/local/share/skk/SKK-JISYO.emoji-ja", "utf-8" },
     },
 
-    sources        = { "skk_server" },
-    skkServerHost  = "127.0.0.1",
-    skkServerPort  = 1178,
+    userDictionary = vim.fn.expand("~/.local/share/skk/SKK-JISYO.user"),
 
-    userDictionary =
-      vim.fn.expand("~/.local/share/skk/SKK-JISYO.user"),
+    completionRankFile = vim.fn.expand("~/.cache/skkeleton_rank.json"),
 
-    completionRankFile =
-      vim.fn.expand("~/.cache/skkeleton_rank.json"),
-
-    eggLikeNewline       = true,
+    eggLikeNewline = true,
     registerConvertResult = true,
-    showCandidatesCount  = 5,
+    showCandidatesCount = 5,
 
-    markerHenkan       = "▽",
+    markerHenkan = "▽",
     markerHenkanSelect = "▼",
   })
 end
@@ -41,23 +34,18 @@ if vim.g.denops_status == "ready" then
   skkeleton_config()
 else
   vim.api.nvim_create_autocmd("User", {
-    pattern  = "DenopsReady",
-    once     = true,
+    pattern = "DenopsReady",
+    once = true,
     callback = skkeleton_config,
   })
 end
 
 require("skkeleton_indicator").setup({
-  eijiText    = "A",
-  hiraText    = "あ",
-  kataText    = "ア",
+  eijiText = "A",
+  hiraText = "あ",
+  kataText = "ア",
   hankataText = "ｱ",
   zenkakuText = "Ａ",
 })
 
-vim.keymap.set(
-  { "i", "c", "t" },
-  "<C-j>",
-  "<Plug>(skkeleton-toggle)",
-  { silent = true, remap = true }
-)
+vim.keymap.set({ "i", "c", "t" }, "<C-j>", "<Plug>(skkeleton-toggle)", { silent = true, remap = true })
