@@ -79,8 +79,9 @@ vim.schedule(function()
   vim.opt.clipboard:append({ "unnamedplus" })
 end)
 
-vim.opt.encoding = "utf-8"
-vim.opt.fileencoding = "utf-8"
+vim.o.encoding = "utf-8"
+-- vim.opt.fileencoding = "utf-8"
+vim.opt.fileencodings = { "ucs-boms", "utf-8", "euc-jp", "cp932", "iso-2022-jp" }
 vim.opt.formatoptions:append({ "mMj" })
 vim.opt.matchpairs:append({ "（:）,「:」,『:』,《:》,〈:〉,｛:｝,［:］,【:】,＜:＞" })
 vim.opt.spell = true
