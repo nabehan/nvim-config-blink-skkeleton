@@ -87,13 +87,25 @@ local function skkeleton_mode()
     return ""
   end
 
+  -- skkeleton が有効化されているかチェック
+  -- (is_enabled が未定義または 0 の場合は非表示)
+  if vim.fn.exists("*skkeleton#is_enabled") == 1 and vim.fn["skkeleton#is_enabled"]() == 0 then
+    return ""
+  end
+
   local mode = vim.fn["skkeleton#mode"]()
+
+  -- <l> 等で直接入力モードになると mode は "" (空文字) を返すため "eiji" に置き換える
+  if mode == "" then
+    mode = "eiji"
+  end
+
   local mode_map = {
-    hira = " [かな]",
-    kata = " [カナ]",
-    hankata = " [半カ]",
-    zenkaku = " [全英]",
-    eiji = " [英数]",
+    hira = "かな",
+    kata = "カナ",
+    hankata = "半カ",
+    zenkaku = "全英",
+    eiji = "英数",
   }
 
   return mode_map[mode] or ""
@@ -109,8 +121,8 @@ require("lualine").setup({
     lualine_b = {
       {
         skkeleton_mode,
-        -- color = { fg = "#7aa2f7", gui = "bold" }, -- お好みの色に調整可能
         color = { gui = "bold" }, -- お好みの色に調整可能
+        -- color = { fg = "#7aa2f7", gui = "bold" }, -- お好みの色に調整可能
       },
       total_lines,
       "location",
