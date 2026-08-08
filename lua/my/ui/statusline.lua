@@ -25,20 +25,20 @@ local function yank_register()
 end
 
 local function search_register()
-  local content = vim.fn.getreg('/')
+  local content = vim.fn.getreg("/")
   return format_register_content(content, "/")
 end
 
 local function current_time()
-  local date  = os.date("%m/%d")
-  local time  = os.date("%H:%M:%S")
+  local date = os.date("%m/%d")
+  local time = os.date("%H:%M:%S")
   local wdays = { "Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat" }
-  local w     = tonumber(os.date("%w")) + 1
+  local w = tonumber(os.date("%w")) + 1
   return string.format("%s %s %s", date, wdays[w], time)
 end
 
 local function total_lines()
-  return "L:" .. vim.fn.line('$')
+  return "L:" .. vim.fn.line("$")
 end
 
 local function indent_style()
@@ -53,9 +53,9 @@ local function diff_source()
   local gitsigns = vim.b.gitsigns_status_dict
   if gitsigns then
     return {
-      added    = gitsigns.added,
+      added = gitsigns.added,
       modified = gitsigns.changed,
-      removed  = gitsigns.removed,
+      removed = gitsigns.removed,
     }
   end
 end
@@ -64,7 +64,9 @@ end
 local function noice_get(key)
   return function()
     local ok, noice = pcall(require, "noice")
-    if not ok then return "" end
+    if not ok then
+      return ""
+    end
     return noice.api.status[key].get()
   end
 end
@@ -72,9 +74,29 @@ end
 local function noice_has(key)
   return function()
     local ok, noice = pcall(require, "noice")
-    if not ok then return false end
+    if not ok then
+      return false
+    end
     return noice.api.status[key].has()
   end
+end
+
+local function skkeleton_mode()
+  -- Denops や skkeleton が読み込まれていない場合は安全にスキップ
+  if vim.fn.exists("*skkeleton#mode") == 0 then
+    return ""
+  end
+
+  local mode = vim.fn["skkeleton#mode"]()
+  local mode_map = {
+    hira = " [かな]",
+    kata = " [カナ]",
+    hankata = " [半カ]",
+    zenkaku = " [全英]",
+    eiji = " [英数]",
+  }
+
+  return mode_map[mode] or ""
 end
 
 require("lualine").setup({
@@ -85,6 +107,11 @@ require("lualine").setup({
   sections = {
     lualine_a = { "mode" },
     lualine_b = {
+      {
+        skkeleton_mode,
+        -- color = { fg = "#7aa2f7", gui = "bold" }, -- お好みの色に調整可能
+        color = { gui = "bold" }, -- お好みの色に調整可能
+      },
       total_lines,
       "location",
       indent_style,
@@ -92,7 +119,7 @@ require("lualine").setup({
     lualine_c = {
       {
         noice_get("mode"),
-        cond  = noice_has("mode"),
+        cond = noice_has("mode"),
         color = { fg = "#ff9e64" },
       },
       {
@@ -103,12 +130,12 @@ require("lualine").setup({
     lualine_x = {
       {
         noice_get("search"),
-        cond  = noice_has("search"),
+        cond = noice_has("search"),
         color = { fg = "#ff9e64" },
       },
       {
         noice_get("command"),
-        cond  = noice_has("command"),
+        cond = noice_has("command"),
         color = { fg = "#ff9e64" },
       },
     },
@@ -128,13 +155,13 @@ require("lualine").setup({
     lualine_c = {
       {
         "filename",
-        path           = 1,
+        path = 1,
         newfile_status = false,
         symbols = {
           modified = " ",
           readonly = " ",
-          unnamed  = " ",
-          newfile  = "󰬕󰬌󰬞",
+          unnamed = " ",
+          newfile = "󰬕󰬌󰬞",
         },
       },
     },

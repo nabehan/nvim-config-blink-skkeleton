@@ -23,7 +23,7 @@ local function skkeleton_config()
 
     eggLikeNewline = true,
     registerConvertResult = true,
-    showCandidatesCount = 3,
+    showCandidatesCount = 1,
 
     markerHenkan = "▽",
     markerHenkanSelect = "▼",

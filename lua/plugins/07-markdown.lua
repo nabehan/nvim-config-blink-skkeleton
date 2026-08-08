@@ -100,7 +100,9 @@ return {
     init = function()
       vim.g["tex_flavor"] = "latex"
       vim.g.vimtex_view_method = "zathura"
-      vim.g.vimtex_view_general_options = "--synctex-forward @line:@col:@tex --reuse-instance @pdf"
+      vim.g.vimtex_view_general_viewer = "zathura"
+      -- vim.g.vimtex_view_general_options = "--synctex-forward @line:@col:@tex --reuse-instance @pdf"
+      vim.g.vimtex_view_general_options = '-x "nvr +%{line} %{input}" --synctex-forward @line:0:@tex @pdf'
     end,
   },
 
