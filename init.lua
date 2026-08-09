@@ -163,7 +163,6 @@ local function set_skkeleton_popup_hl()
 
   -- Floatウィンドウ全体の共通背景（透過防止）
   vim.api.nvim_set_hl(0, "NormalFloat", { fg = fg_sand, bg = bg_ochre, force = true })
-
   -- Floatウィンドウの枠線
   vim.api.nvim_set_hl(0, "FloatBorder", { fg = border_blue, bg = sel_fg_blue, force = true })
 end

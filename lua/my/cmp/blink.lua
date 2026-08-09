@@ -66,6 +66,7 @@ end
 -- filetype ごとの source 一覧（common + 用途別追加）
 -- ===================================================================
 local common_providers = { "skkeleton", "snippets", "lsp", "path", "calc", "emoji", "latex_symbols", "buffer" }
+-- local common_providers = { "skkeleton", "snippets", "lsp", "path", "calc", "emoji", "latex_symbols" }
 
 local prog_filetypes = {
   "lua",
@@ -79,8 +80,10 @@ local prog_filetypes = {
   "bash",
   "javascript",
   "typescript",
+  "typst",
+  "latex",
 }
-local writing_filetypes = { "markdown", "text", "typst" }
+local writing_filetypes = { "markdown", "text", "mdx" }
 
 local function default_sources()
   local ft = vim.bo.filetype
@@ -94,6 +97,7 @@ local function default_sources()
   elseif vim.tbl_contains(writing_filetypes, ft) then
     -- 文章系: spell のみ追加（rg は重いので含めない）
     local list = vim.deepcopy(common_providers)
+    table.remove(list, 8)
     table.insert(list, "spell")
     return list
   else
@@ -381,15 +385,16 @@ blink.setup({
       -- "cmdline" プリセットに任せると <CR> が accept 系にバインドされておらず
       -- 素の <CR>（＝タイプ中の生テキストで実行）に落ちてしまうため、
       -- 必要なキーはすべて明示的に定義する
-      ["<Tab>"] = { "show", "select_next", "fallback" },
-      ["<S-Tab>"] = { "show", "select_prev", "fallback" },
+      -- ["<Tab>"] = { "show", "select_next", "fallback" },
+      -- ["<S-Tab>"] = { "show", "select_prev", "fallback" },
       ["<C-n>"] = { "show", "select_next", "fallback" },
       ["<C-p>"] = { "show", "select_prev", "fallback" },
       -- accept は候補をコマンドラインに挿入するだけで実行はしない。
       -- accept_and_enter は挿入と同時に確定（実行）まで行う。
       ["<CR>"] = { "accept_and_enter", "fallback" },
       ["<C-e>"] = { "cancel", "fallback" },
-      ["<C-y>"] = { "select_and_accept" },
+      -- ["<C-y>"] = { "select_and_accept" },
+      ["<TAB>"] = { "select_and_accept" },
     },
     completion = {
       menu = { auto_show = true },

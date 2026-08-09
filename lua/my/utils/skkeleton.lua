@@ -14,6 +14,7 @@ local function skkeleton_config()
       { "/usr/local/share/skk/SKK-JISYO.edict2", "utf-8" },
       { "/usr/local/share/skk/SKK-JISYO.emoji", "utf-8" },
       { "/usr/local/share/skk/SKK-JISYO.emoji-ja", "utf-8" },
+      -- { "/usr/local/share/skk/SKK-JISYO.LLL.utf8", "utf-8" },
       -- { "/usr/local/share/skk/SKK-JISYO.jawiki", "utf-8" },
     },
 
@@ -42,11 +43,11 @@ else
 end
 
 require("skkeleton_indicator").setup({
-  eijiText = "A",
-  hiraText = "あ",
-  kataText = "ア",
-  hankataText = "ｱ",
-  zenkakuText = "Ａ",
+  eijiText = "latn",
+  hiraText = "ひら",
+  kataText = "カタ",
+  hankataText = "半カ",
+  zenkakuText = "ＬＡ",
 })
 
 vim.keymap.set({ "i", "c", "t" }, "<C-j>", "<Plug>(skkeleton-toggle)", { silent = true, remap = true })

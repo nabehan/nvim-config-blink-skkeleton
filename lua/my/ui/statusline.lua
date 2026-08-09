@@ -101,11 +101,11 @@ local function skkeleton_mode()
   end
 
   local mode_map = {
-    hira = "かな",
-    kata = "カナ",
+    hira = "ひら",
+    kata = "カタ",
     hankata = "半カ",
-    zenkaku = "全英",
-    eiji = "英数",
+    zenkaku = "ＬＡ",
+    eiji = "latin",
   }
 
   return mode_map[mode] or ""
