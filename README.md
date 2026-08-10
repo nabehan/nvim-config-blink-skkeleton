@@ -179,9 +179,9 @@ blink.cmp は Rust 製フュージーマッチャーのプリビルドバイナ�
 **source 構成（`lua/my/cmp/blink.lua` の `default_sources()`）:**
 
 ```
-common          = skkeleton / snippets(LuaSnip) / lsp / path / calc / emoji / latex_symbols / buffer
-writing_sources = common + spell                    ← markdown / text / typst
-prog_sources    = common + rg + spell                ← プログラミング / スクリプト言語
+common          = skkeleton / snippets(LuaSnip) / lsp / path / calc / emoji / latex_symbols / buffer / spell
+writing_sources = common - buffer    ← markdown / text / mdx
+prog_sources    = common + rg        ← プログラミング / スクリプト言語
 それ以外        = common のみ
 ```
 
@@ -296,26 +296,26 @@ E5108: Lua: .../luasnip/init.lua:625: E565: Not allowed to change text or change
 
 ### グローバル（keymap.lua）
 
-| キー                      | モード | 動作                                   |
-| ------------------------- | ------ | -------------------------------------- |
-| `<Space>`                 | n/v    | `<leader>` キー                        |
-| `<Esc><Esc>`              | n      | 検索ハイライト消去                     |
-| `<leader>c`               | n      | cursorline/cursorcolumn トグル         |
-| `<leader>w`               | n      | 折り返しトグル                         |
-| `j` / `k`                 | n      | 折り返し行単位移動（`gj`/`gk`）        |
-| `w`/`b`/`e`/`ge`          | n      | vim-smartword 単語移動                 |
-| `p`/`P`/`gp`/`gP`         | n/x    | yanky.nvim 貼り付け                    |
-| `<C-p>`/`<C-n>`           | n      | yanky 履歴前後                         |
-| `<CR>`                    | c      | Migemo 検索（kensaku-search）          |
-| `<leader>tf`/`tv`/`th`    | n      | ToggleTerm フロート/縦分割/横分割      |
-| `<leader>z`               | n      | ウィンドウ全画面化                     |
-| `S`                       | n      | FuzzyMotion                            |
-| `jk`                      | i      | ノーマルモードに戻る（`<Esc>` の代替） |
-| `<C-j>`                   | i/c/t  | SKK トグル                             |
-| `<leader>r`               | n      | Ranger ファイル選択（toggleterm 経由） |
-| `<leader>at`/`as`         | n      | TAB/スペース区切りで列揃え             |
-| `<leader>cl`              | n      | 空行整理                               |
-| `n`/`N`/`*`/`#`/`g*`/`g#` | n      | 検索（hlslens でスクロールバーに反映） |
+| キー                      | モード | 動作                                         |
+| ------------------------- | ------ | -------------------------------------------- |
+| `<Space>`                 | n/v    | `<leader>` キー                              |
+| `<Esc><Esc>`              | n      | 検索ハイライト消去                           |
+| `<leader>c`               | n      | cursorline/cursorcolumn トグル               |
+| `<leader>w`               | n      | 折り返しトグル                               |
+| `j` / `k`                 | n      | 折り返し行単位移動（`gj`/`gk`）              |
+| `w`/`b`/`e`/`ge`          | n      | vim-smartword 単語移動                       |
+| `p`/`P`/`gp`/`gP`         | n/x    | yanky.nvim 貼り付け                          |
+| `<C-p>`/`<C-n>`           | n      | yanky 履歴前後                               |
+| `<CR>`                    | c      | Migemo 検索（kensaku-search）                |
+| `<leader>tf`/`tv`/`th`    | n      | ToggleTerm フロート/縦分割/横分割            |
+| `<leader>z`               | n      | ウィンドウ全画面化                           |
+| `S`                       | n      | FuzzyMotion                                  |
+| `jk`                      | i      | ノーマルモードに戻る（`<Esc>` の代替）       |
+| `<C-j>`                   | i/c    | SKK トグル(ターミナルでは不安定なので不使用) |
+| `<leader>r`               | n      | Ranger ファイル選択（toggleterm 経由）       |
+| `<leader>at`/`as`         | n      | TAB/スペース区切りで列揃え                   |
+| `<leader>cl`              | n      | 空行整理                                     |
+| `n`/`N`/`*`/`#`/`g*`/`g#` | n      | 検索（hlslens でスクロールバーに反映）       |
 
 ### Telescope（telescope/keymap.lua）
 

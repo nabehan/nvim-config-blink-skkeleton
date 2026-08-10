@@ -50,4 +50,4 @@ require("skkeleton_indicator").setup({
   zenkakuText = "ＬＡ",
 })
 
-vim.keymap.set({ "i", "c", "t" }, "<C-j>", "<Plug>(skkeleton-toggle)", { silent = true, remap = true })
+vim.keymap.set({ "i", "c" }, "<C-j>", "<Plug>(skkeleton-toggle)", { silent = true, remap = true })

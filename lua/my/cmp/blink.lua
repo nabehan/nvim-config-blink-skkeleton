@@ -65,8 +65,17 @@ end
 -- ===================================================================
 -- filetype ごとの source 一覧（common + 用途別追加）
 -- ===================================================================
-local common_providers = { "skkeleton", "snippets", "lsp", "path", "calc", "emoji", "latex_symbols", "buffer" }
--- local common_providers = { "skkeleton", "snippets", "lsp", "path", "calc", "emoji", "latex_symbols" }
+local common_providers = {
+  "skkeleton",
+  "snippets",
+  "lsp",
+  "path",
+  "calc",
+  "emoji",
+  "latex_symbols",
+  "buffer",
+  "spell",
+}
 
 local prog_filetypes = {
   "lua",
@@ -83,6 +92,7 @@ local prog_filetypes = {
   "typst",
   "latex",
 }
+
 local writing_filetypes = { "markdown", "text", "mdx" }
 
 local function default_sources()
@@ -92,13 +102,13 @@ local function default_sources()
     -- プログラミング言語: rg + spell を追加
     local list = vim.deepcopy(common_providers)
     table.insert(list, "rg")
-    table.insert(list, "spell")
+    -- table.insert(list, "spell")
     return list
   elseif vim.tbl_contains(writing_filetypes, ft) then
     -- 文章系: spell のみ追加（rg は重いので含めない）
     local list = vim.deepcopy(common_providers)
     table.remove(list, 8)
-    table.insert(list, "spell")
+    -- table.insert(list, "spell")
     return list
   else
     return vim.deepcopy(common_providers)
