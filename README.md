@@ -312,6 +312,7 @@ E5108: Lua: .../luasnip/init.lua:625: E565: Not allowed to change text or change
 | `S`                       | n      | FuzzyMotion                                  |
 | `jk`                      | i      | ノーマルモードに戻る（`<Esc>` の代替）       |
 | `<C-j>`                   | i/c    | SKK トグル(ターミナルでは不安定なので不使用) |
+| `<C-j>`                   | n      | インサートモードに移行し、SKKかな入力を有効  |
 | `<leader>r`               | n      | Ranger ファイル選択（toggleterm 経由）       |
 | `<leader>at`/`as`         | n      | TAB/スペース区切りで列揃え                   |
 | `<leader>cl`              | n      | 空行整理                                     |
