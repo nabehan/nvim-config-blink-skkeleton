@@ -1,6 +1,41 @@
-# SKK個人辞書・キャッシュ（万一混入しても除外）
-.DS_Store
+# Neovim generated files
 *.swp
+*.swo
+*.swn
+*.bak
+*~
+.netrwhist
+
+# Compiled Lua
+*.luac
+
+# Plugin / package manager artifacts
+lazy.nvim/
+mason/
+parser/
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+.directory
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+
+# Local configuration / secrets
+*.local.lua
+local.lua
+.env
+.env.*
+!.env.example
+
+# SKK個人辞書・キャッシュ（万一混入しても除外）
 /.tests/
 /.luarc.json
 /bkup/
